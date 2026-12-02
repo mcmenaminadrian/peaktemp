@@ -20,8 +20,13 @@ for row in new_data_frame.itertuples():
         else:
             if row.max_air_temp > max_yearly_temp:
                 max_yearly_temp = row.max_air_temp
-            
 
 max_annual_df = pd.DataFrame(max_annual, columns=['year', 'max_air_temp'])
-max_annual_df.plot(kind='line', x='year', y='max_air_temp', title='Stornoway Airport Annual Max Temperatures', grid=True)
+plt.figure(figsize=(10, 6))
+plt.hist(max_annual_df['max_air_temp'], bins=9, color='skyblue', edgecolor='black')
+plt.title('Distribution of Max Air Temperature', fontsize=16)
+plt.xlabel('Max Air Temperature (°C)', fontsize=14)
+
+#max_annual_df = pd.DataFrame(max_annual, columns=['year', 'max_air_temp'])
+#max_annual_df.plot(kind='line', x='year', y='max_air_temp', title='Stornoway Airport Annual Max Temperatures', grid=True)
 plt.show()
