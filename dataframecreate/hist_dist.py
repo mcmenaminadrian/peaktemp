@@ -13,6 +13,7 @@ new_data_frame = pd.read_pickle("fixed_temp_data_frame.pkl")
 #plt.show()
 new_series = pd.Series(new_data_frame["max_air_temp"].values, index=new_data_frame["ob_end_time"].values)
 model = EVA(new_series)
-model.get_extremes(method="BM", block_size="365.25")
+model.get_extremes(method="BM")
 
 model.plot_extremes()
+plt.show()
