@@ -12,6 +12,8 @@ new_data_frame.dropna()
 #plt.xlabel('Min Air Temperature (°C)', fontsize=14)
 #plt.show()
 if __name__ == "__main__":
+    high_pred = []
+    low_pred = []
     new_series_max = pd.Series(new_data_frame["max_air_temp"].values, index=new_data_frame["ob_end_time"].values)
     new_series_min = pd.Series(new_data_frame["min_air_temp"].values, index=new_data_frame["ob_end_time"].values)
     for years in range(1874, 1975):
@@ -21,10 +23,28 @@ if __name__ == "__main__":
         test_series = new_series_max[start_year:end_year]
         model = EVA(test_series)
         model.get_extremes(method="BM", extremes_type="high")
-        print("Start year is ... ", years)
-        print(model)
-        input("Press enter to continue")
+        print("End year is ... ", end_year.day, " ", end_year.month, " ", end_year.year)
+        model.fit_model()
+        summary = model.get_summary(return_period=[100], alpha=0.95, n_samples=1000,)
+        summary.insert(loc=0, column="date", value=end_year)
+        high_pred.append(summary)
+        test_series = new_series_min[start_year:end_year]
+        model = EVA(test_series)
+        model.get_extremes(method="BM", extremes_type="low")
+        model.fit_model()
+        summary = model.get_summary(return_period=[100], alpha=0.95, n_samples=1000,)
+        summary.insert(loc=0, column="date", value=end_year)
+        low_pred.append(summary)
+    low_pred_df = pd.DataFrame(low_pred)
+    low_pred_df.to_pickle("low_pred_df.pkl")
+    high_pred_df = pd.DataFrame(high_pred)
+    high_pred_df.to_pickle("high_pred_df.pkl")
     print("COMPLETE")
+    low_pred_df.plot(x="date", y="return_level", title="Low Temperature Predictions", grid=True)
+    plt.show()
+    input("Press Enter to continue to high temperature predictions...")
+    high_pred_df.plot(x="date", y="return_level", title="High Temperature Predictions", grid=True)
+    plt.show()
         
 #new_series = pd.Series(new_data_frame["max_air_temp"].values, index=new_data_frame["ob_end_time"].values)
 #model = EVA(new_series)
