@@ -40,10 +40,10 @@ if __name__ == "__main__":
     high_pred_df = pd.concat(high_pred, ignore_index=True)
     high_pred_df.to_pickle("high_pred_df.pkl")
     print("COMPLETE")
-    low_pred_df.plot(x="date", y="return_level", title="Low Temperature Predictions", grid=True)
+    low_pred_df.plot(x="date", y="return value", title="Low Temperature Predictions", grid=True)
     plt.show()
     input("Press Enter to continue to high temperature predictions...")
-    high_pred_df.plot(x="date", y="return_level", title="High Temperature Predictions", grid=True)
+    high_pred_df.plot(x="date", y="return value", title="High Temperature Predictions", grid=True)
     plt.show()
         
 #new_series = pd.Series(new_data_frame["max_air_temp"].values, index=new_data_frame["ob_end_time"].values)
